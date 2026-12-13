@@ -1,21 +1,30 @@
-# Cipher Forge
+# Cipher Forge — notas técnicas
+
+> La presentación del proyecto (qué es, stack, equipo, contexto UTU/cliente
+> real, cómo levantarlo y el camino a producción) está en el
+> [`README.md` de la raíz del repositorio](../README.md). Este archivo
+> conserva el detalle técnico de implementación: organización y cómo leer
+> el código de los frontends.
 
 Proyecto de gestión de fotografías para estudiantes. El frontend usa HTML, CSS y JavaScript del navegador, sin framework ni compilación. El backend existente usa PHP y MySQL.
 
 ## Ejecutar el proyecto
 
-1. Abre Docker Desktop. Desde `Gestion-fotografias/backend`, ejecuta:
+1. Abre Docker Desktop. Desde `Gestion-fotografias/backend`, copia y completa
+   el entorno (el Compose falla si faltan `MYSQL_ROOT_PASSWORD`,
+   `MYSQL_PASSWORD`, `JWT_SECRET` o `FRONTEND_URL`):
 
     ```sh
+    cp .env.example .env   # completar JWT_SECRET con: openssl rand -hex 32
     docker compose up -d --build
     ```
 
-2. Abre la carpeta `Cipher_Forge` con Live Server. Usa `127.0.0.1` y el puerto `5501`.
+2. Abre la carpeta raíz `Cipher_Forge` con Live Server. Usa `127.0.0.1` y el puerto `5501`.
 
 3. Abre el frontend que quieras usar:
 
-    - Fotógrafo: [frontend-fotografo](http://127.0.0.1:5501/Gestion-fotografias/frontend-fotografo/index.html)
-    - Cliente: [frontend-cliente](http://127.0.0.1:5501/Gestion-fotografias/frontend-cliente/index.html)
+    - Fotógrafo: [login del fotógrafo](http://127.0.0.1:5501/Gestion-fotografias/frontend-fotografo/pages/login.html)
+    - Cliente: [login del cliente](http://127.0.0.1:5501/Gestion-fotografias/frontend-cliente/pages/login.html)
 
 El backend escucha en `http://localhost:8080`. El correo de desarrollo llega a [Mailpit](http://localhost:8025), donde puedes leer el código de verificación.
 
@@ -27,7 +36,6 @@ No abras los HTML con doble clic: los módulos `import/export` necesitan un serv
 
 ```text
 frontend-cliente/
-    index.html              Entrada del cliente
     pages/                  Login, registro, colecciones e invitaciones
     dom/                    Cambios del DOM, eventos y renderización
         auth/               Pantallas de acceso y registro
@@ -38,7 +46,6 @@ frontend-cliente/
     services/               Configuración HTTP y servicios agrupados por tema
     css/                    Todos los estilos del cliente
 frontend-fotografo/
-    index.html              Bienvenida
     pages/                  Login, registro, panel, subida y moderación
     dom/                    Cambios del DOM, eventos y renderización
         auth/               Pantallas de acceso y registro
